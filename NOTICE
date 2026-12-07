@@ -1,0 +1,41 @@
+Y700 Device Spoof - 开源声明与第三方致谢（NOTICE）
+Copyright (c) 2026 chenxic462-art
+
+本仓库仅开源 Android 机型伪装相关组件（Zygisk Lite 纯 Java Build 覆写模块、
+Companion 配置读取、resetprop 完整伪装脚本以及上游机型模板库同步解析模块），
+采用 GNU General Public License v3.0 or later (GPL-3.0-or-later) 协议发布。
+
+========================================================================
+上游来源与第三方组件致谢
+========================================================================
+
+1. device_faker
+   - 作者：Seyud
+   - 仓库：https://github.com/Seyud/device_faker
+   - 协议：GNU General Public License v3.0 (GPL-3.0)
+   - 说明：
+     本项目「解锁高帧（Lite）」模式的双身份分离思路（仅在 Zygisk 注入阶段修改
+     目标进程的 Java android.os.Build 字段，保留底层 Native 系统属性不变）以及
+     通过 Zygisk Companion 进程读取配置以兼容 ZygiskNext 1.5.3+ 的架构思路，
+     均参考并致谢 Seyud/device_faker（v1.0.5 - v1.4.0 lite 模式与 v1.7.0+ Companion 设计）。
+     本仓库源码为独立 C++ 与 Shell 重新实现，不包含上游 Rust 源码复制。
+
+2. device_faker_config
+   - 作者：Seyud 及各机型模板文件中的社区贡献者
+   - 仓库：https://github.com/Seyud/device_faker_config
+   - 官方镜像：https://gitee.com/Seyud/device_faker_config_mirror
+   - 协议：MIT License
+   - 原始版权声明：Copyright (c) 2025-2026 Seyud
+   - 说明：
+     本项目在线同步与解析上游社区机型模板汇总文件 dist/templates.toml，
+     并在解析结构与界面展示中保留上游来源声明及单个模板的 author 贡献者署名。
+
+3. zygisk-module-sample (zygisk.hpp)
+   - 作者：John "topjohnwu" Wu
+   - 仓库：https://github.com/topjohnwu/zygisk-module-sample
+   - 提交：7bb941ac8edfcffd1d23761e401c45ca95409dc1 (Zygisk API v4)
+   - 协议：MIT License
+   - 原始版权声明：Copyright 2022-2023 John "topjohnwu" Wu
+   - 说明：
+     zygisk_src/zygisk.hpp 原样采用上述官方 Zygisk API v4 公共头文件，
+     并保留其完整原始 MIT 许可证头部声明。
